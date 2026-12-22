@@ -1,6 +1,6 @@
 name: Copiar portadas
 
-# N9.503 (novedades-discos): copia las portadas que falten, las guarda y publica la web de fotos. Si queda trabajo, se lanza otra vez sola.
+# N9.503 (novedades-discos): copia las portadas que falten, las guarda y publica la web de fotos. Una tanda al día: el 22-dic Cover Art Archive pidió parar (429) tras 9.322 seguidas.
 on:
   schedule:
     - cron: "47 17 * * *"        # cada día, los discos nuevos; a otra hora que el otro repositorio (se turnan)
@@ -15,7 +15,6 @@ on:
 
 permissions:
   contents: write
-  actions: write
   pages: write
   id-token: write
 
@@ -75,8 +74,3 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with: {path: web}
       - uses: actions/deploy-pages@v4
-      - name: Seguir si queda trabajo
-        if: inputs.limite == '' && steps.copiar.outputs.parado == '' && steps.copiar.outputs.quedan != '0' && steps.copiar.outputs.hechas != '0'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run copiar.yml --repo "$GITHUB_REPOSITORY"
