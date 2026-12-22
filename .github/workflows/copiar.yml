@@ -2,6 +2,8 @@ name: Copiar portadas
 
 # N9.503 (novedades-discos): copia las portadas que falten, las guarda y publica la web de fotos. Si queda trabajo, se lanza otra vez sola.
 on:
+  schedule:
+    - cron: "47 17 * * *"        # cada día, los discos nuevos; a otra hora que el otro repositorio (se turnan)
   workflow_dispatch:
     inputs:
       limite:
